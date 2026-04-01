@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'ui-sans-serif', 'system-ui']
+          },
+          colors: {
+            brand: '#7C3AED'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-0: #f5f3ff;
+      --bg-1: #eff6ff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --brand: #7c3aed;
+      --brand-2: #0ea5e9;
+    }
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', ui-sans-serif, system-ui;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 120% -10%, rgba(14, 165, 233, 0.12), transparent),
+        radial-gradient(800px 400px at -20% -20%, rgba(124, 58, 237, 0.14), transparent),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1));
+      min-height: 100vh;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.2); opacity: 0; }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+    .fade-in { animation: fadeIn 0.3s ease forwards; }
+    .skeleton { animation: pulseSlow 1.5s ease infinite; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: scale(1.02); box-shadow: 0 10px 28px rgba(17, 24, 39, 0.16); }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .mood-active {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+    }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ring-pulse::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 3px solid rgba(124, 58, 237, 0.35);
+      animation: ringPulse 1.8s infinite;
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-BCd2cC0b.js"></script>
+</head>
+<body class="min-h-screen">
+  <div id="root"></div>
+</body>
+</html>
